@@ -74,7 +74,7 @@
   margin: 16px 0 0;
   font-size: 40px;
   line-height: 48px;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: var(--serre);
 }
 
@@ -108,7 +108,7 @@
   margin: 0;
   font-size: 26px;
   line-height: 32px;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: var(--serre);
 }
 
@@ -118,7 +118,7 @@
    sans avoir à porter une classe, et le gras passe à l'encre des titres
    plutôt que de rester dans le gris du paragraphe. */
 .prose a { color: var(--cyan-texte); }
-.prose strong { color: var(--encre); font-weight: 500; }
+.prose strong { color: var(--encre); font-weight: 600; }
 
 /* ---------- Les images ----------
 
@@ -173,7 +173,7 @@
 .fiche dt {
   font-size: 16px;
   line-height: 22px;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: var(--serre);
 }
 
@@ -267,7 +267,7 @@
   margin-top: 96px;
   font-size: 26px;
   line-height: 32px;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: var(--serre);
 }
 

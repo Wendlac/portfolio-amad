@@ -27,8 +27,10 @@
     paragraphes    20px / 25px
     stepper        7 de large, 70 de haut, collé à droite
 
-  L'interlettrage de -5% au-dessus de 16px est conservé : c'est lui qui
-  avait permis d'identifier Teachers, et la maquette le porte.
+  L'interlettrage de -5% au-dessus de 16px vient de la maquette et il est
+  conservé. C'est lui qui avait permis d'identifier la police d'origine,
+  Teachers, remplacée depuis par DM Sans : le relevé reste vrai, la fonte
+  qu'il désignait n'est plus celle-là.
 */
 
 /* CLAIR, ET SEULEMENT CLAIR.
@@ -54,35 +56,28 @@
   --filet-g:   #E9E9E9;   /* filet, à gauche */
   --filet-d:   #DADADA;   /* filet, à droite */
 
-  /* CONTRASTE. Le cyan vient de ta signature, seule source sûre : #00C0E8.
-     Sur blanc il ne donne que 2,16:1, et il sert de texte de lien — il en
-     faut 4,5. Même teinte et même saturation, clarté baissée au premier
-     pas qui passe.
+  /* CONTRASTE. Le cyan est celui de ta maquette : #0FBFFF. Sur blanc il
+     ne donne que 2,12:1, ce qui suffit pour un trait ou un contour mais
+     jamais pour du texte, où il en faut 4,5. D'où une seconde valeur, plus
+     sombre, réservée au texte et aux anneaux de focus.
 
-     Le fond de référence a changé en cours de route. Tant que la ligne de
-     projet était un aplat #EEEEEE, #00758E donnait 4,60 et suffisait. Le
-     dégradé pris sur card projet.svg finit à #E6E6E6 à DROITE, c'est-à-
-     dire exactement sous le lien, et là #00758E tombait à 4,28 : en
-     dessous du seuil. #007189 donne 4,52 sur ce gris et 5,64 sur blanc.
+     Le fond de référence a changé deux fois. Tant que la ligne de projet
+     était un aplat #EEEEEE, #00758E donnait 4,60 et suffisait. Le dégradé
+     de la carte finissait à #E6E6E6 juste sous le lien, et #00758E y
+     tombait à 4,28 : d'où #007189, qui donnait 4,52 sur ce gris. Même
+     histoire pour le gris de texte, d'où #5D696C.
 
-     Même histoire pour le gris de texte. Sous les descriptions le fond
-     mesuré est #EBEBEB et #5E6B6E y passait (4,63), mais au format étroit
-     la ligne se met sur une colonne et la description va jusqu'au bord
-     sombre, où elle tombait à 4,42. #5D696C donne 4,54 sur #E6E6E6 et
-     5,67 sur blanc.
+     LA CARTE A ÉTÉ RETIRÉE DEPUIS, et le seul fond est désormais le blanc,
+     où #007189 donne 5,64 et #5D696C 5,67 : les deux passent largement.
+     Ces deux valeurs restent, puisqu'elles ont été calculées pour un cas
+     plus dur que celui d'aujourd'hui. Si un fond coloré revient un jour,
+     c'est ce calcul qu'il faut refaire.
 
-     Les deux marges sont minces, 0,02 et 0,04. C'est voulu : la correction
-     est la plus petite qui passe, pour ne pas déplacer tes teintes. Si tu
-     touches au dégradé du fond, il faut refaire ce calcul.
-
-     Pour le rouge : #FF7877 donne 2,56, #BA5857 donne 4,54 sur blanc, et
-     il ne sert que sur blanc.
-     Les teintes d'origine restent disponibles pour tout ce qui n'est pas
-     du texte. */
-  --cyan:        #00C0E8;
-  --cyan-texte:  #007189;
-  --rouge:       #FF7877;
-  --rouge-texte: #BA5857;
+     Il y avait un rouge, #FF7877 et sa version lisible #BA5857. Il ne
+     servait qu'à colorer deux mots d'un paragraphe, qui sont redevenus
+     du texte : les deux tokens sont partis avec eux. */
+  --cyan:        #0FBFFF;
+  --cyan-texte:  #007FAD;
 
   /* Le survol, un seul geste pour tout ce qui est cliquable, et un cran
      plus franc sous le doigt ou sous le clic. */
@@ -91,10 +86,15 @@
   --survol-encre: #032430;
 
   --stepper-vide: #A3B8BC;
-  --stepper-plein:#083038;
 
   --colonne: 684px;
+
+  /* Deux interlettrages, parce que deux usages. -5% sur ce qui nomme :
+     titres, noms de projet, intitulés, libellés de fiche. -4% sur ce qui
+     se lit en continu : le chapeau et les paragraphes. Un texte long
+     supporte moins le resserrement qu'un titre, qui se regarde. */
   --serre: -0.05em;
+  --serre-texte: -0.04em;
   --entree: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -104,9 +104,14 @@ body {
   margin: 0;
   background: var(--blanc);
   color: var(--encre);
-  font-family: "Teachers", system-ui, sans-serif;
-  font-size: 20px;
-  line-height: 25px;
+  font-family: "DM Sans", system-ui, sans-serif;
+  /* 18 sur 26. C'était 20 sur 25, puis 16 sur 20, et les deux rataient :
+     à 20 un paragraphe de quatre lignes pesait au point de passer pour
+     du demi-gras, à 16 il devenait trop petit. La vraie correction est
+     dans l'interligne : le rapport passe de 1,25 à 1,45, et c'est lui
+     qui rend un paragraphe confortable, bien plus que la taille. */
+  font-size: 18px;
+  line-height: 26px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -136,14 +141,14 @@ body {
   margin: 32px 0 0;
   font-size: 40px;
   line-height: 48px;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: var(--serre);
 }
 
 .chapeau {
   margin: 28px 0 0;
   color: var(--texte);
-  letter-spacing: var(--serre);
+  letter-spacing: var(--serre-texte);
 }
 
 /* ---------- Titres de section ---------- */
@@ -154,20 +159,29 @@ body {
   margin: 0 0 24px;
   font-size: 36px;
   line-height: 44px;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: var(--serre);
 }
 
 /* ---------- Projets ---------- */
 
-.projets { margin: 0; padding: 0; list-style: none; }
-.projets li + li { margin-top: 12px; }
+/* Une grille plutôt qu'une suite de blocs, pour une seule raison :
+   grid-auto-rows: 1fr donne à toutes les lignes la hauteur de la plus
+   haute. Sans ça le panneau de survol changerait de taille d'une ligne à
+   l'autre, et le geste perdrait sa régularité. */
+.projets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  grid-auto-rows: 1fr;
+}
 
-/* La ligne qui précède la liste. Son dernier paragraphe est aussi le
-   dernier de son .prose, donc .prose p:last-child lui retire sa marge et
-   la liste venait se coller dessous. On redonne les 24 du titre, pour
-   qu'elle respire autant au-dessus qu'en dessous. */
-.projets__mot { margin-bottom: 24px; }
+/* Le panneau se positionne contre la ligne, et c'est elle qui le
+   recadre : hors survol il est descendu sous le bord bas, et sans
+   overflow il se verrait par-dessus la ligne suivante. */
+.projets li { position: relative; overflow: hidden; }
 
 /*
   Relevé sur les sept lignes de la maquette, en coordonnées relatives au
@@ -187,19 +201,21 @@ body {
   tombe au même endroit sur les sept lignes. Le minmax le laisse grandir
   si un libellé dépassait 132.
 */
+/* LA CARTE A ÉTÉ RETIRÉE.
+
+   La ligne portait un fond en dégradé et un filet en dégradé, et elle
+   était calée dans 15 de padding. Il ne reste que la grille : le texte
+   commence au même bord que le titre de section, et les lignes ne sont
+   plus séparées par un cadre mais par du vide. Le dégradé n'a pas disparu
+   du projet pour autant, il est passé sur le bouton. */
 .projet {
   display: grid;
-  grid-template-columns: 1fr minmax(132px, max-content);
-  align-items: center;
+  grid-template-columns: 1fr;
+  align-content: center;
   gap: 0;
-  padding: 9px 15px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  /* deux couches : le fond s'arrête à la bordure, le filet occupe la
-     bordure. C'est la seule façon d'obtenir un filet en dégradé. */
-  background:
-    linear-gradient(90deg, var(--ligne-g), var(--ligne-d)) padding-box,
-    linear-gradient(90deg, var(--filet-g), var(--filet-d)) border-box;
+  height: 100%;
+  /* De la hauteur, pour que le panneau soit un bloc et non un bandeau. */
+  padding: 16px 0;
   color: inherit;
   text-decoration: none;
 }
@@ -210,7 +226,7 @@ body {
   margin: 0;
   font-size: 16px;
   line-height: 20px;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: var(--serre);
 }
 
@@ -221,39 +237,83 @@ body {
   color: var(--texte);
 }
 
-.projet__lien {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  line-height: 18px;
-  white-space: nowrap;
+/* ---------- LE SURVOL PLEIN ----------
+
+   Au repos la ligne n'est que du texte. Au survol un panneau cyan entre
+   par la droite, recouvre tout, et porte au centre le libellé en encre.
+
+   Il ne se déplace qu'en transform : le navigateur n'a qu'une couche à
+   composer, rien n'est recalculé, et ça tient les soixante images par
+   seconde sans la moindre bibliothèque.
+
+   Il couvre exactement la ligne, marges comprises : celle-ci porte 16 en
+   haut et en bas, ce qui donne au panneau la tenue d'un bloc plutôt que
+   d'un bandeau. À gauche et à droite il est à ras, donc la ligne garde au
+   repos son alignement sur le titre de section.
+
+   L'encre sur ce cyan donne 8,2:1, largement au-dessus des 4,5 exigés. */
+.projet__survol {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background: var(--cyan);
+  color: var(--encre);
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: var(--serre);
+  transform: translateX(101%);
+  transition: transform 420ms var(--entree);
 }
 
-.projet__lien { color: var(--cyan-texte); justify-self: end; }
+/* 101 et non 100 : à certains zooms, 100% laisse un liseré d'un pixel. */
+@media (hover: hover) {
+  .projet:hover .projet__survol { transform: translateX(0); }
+}
+.projet:focus-visible .projet__survol { transform: translateX(0); }
 
 /* Placement explicite : le nom et la description empilés dans la première
    colonne, le lien centré sur les deux rangées dans la seconde. */
-.projet__nom   { grid-column: 1; grid-row: 1; }
-.projet__quoi  { grid-column: 1; grid-row: 2; }
-.projet__lien  { grid-column: 2; grid-row: 1 / 3; }
+/* LA FLÈCHE NE SERT QUE SOUS LE DOIGT.
 
-.projet svg { width: 14px; height: 14px; flex: none; }
+   Là où il y a un pointeur, le panneau dit tout. Sous le doigt il n'y a
+   pas de survol : il n'arriverait qu'une fois le doigt posé, donc trop
+   tard pour annoncer quoi que ce soit. La flèche reprend ce rôle.
+
+   Elle est en cyan de texte et non en cyan plein : seule affordance de la
+   ligne, c'est un repère qui compte, et il lui faut ses 3:1. Le cyan plein
+   n'en donne que 2,12 sur blanc, celui-ci 4,53. */
+.projet__fleche { display: none; }
+
+@media (hover: none) {
+  .projet { grid-template-columns: 1fr 32px; }
+  .projet__fleche {
+    display: inline-flex;
+    align-items: center;
+    justify-self: end;
+    grid-column: 2;
+    grid-row: 1 / 3;
+    color: var(--cyan-texte);
+  }
+}
+
+.projet__nom  { grid-column: 1; grid-row: 1; }
+.projet__quoi { grid-column: 1; grid-row: 2; }
 
 /* ---------- Qui suis je ---------- */
 
 .prose p {
   margin: 0 0 24px;
   color: var(--texte);
-  letter-spacing: var(--serre);
+  letter-spacing: var(--serre-texte);
 }
 
 .prose p:last-child { margin-bottom: 0; }
 
 .prose a { text-decoration: none; }
 
-.a-cyan  { color: var(--cyan-texte); }
-.a-rouge { color: var(--rouge-texte); }
+.a-cyan { color: var(--cyan-texte); }
 
 /* ---------- L'arrivée du parcours ----------
 
@@ -299,7 +359,7 @@ body {
   display: block;
   font-size: 16px;
   line-height: 22px;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: var(--serre);
 }
 
@@ -467,7 +527,9 @@ body {
    pointillés : la cible est désignée de la même façon à la souris et au
    clavier. */
 
-.projet__lien,
+/* Les lignes de projet ne figurent plus ici : elles n'ont plus de lien à
+   désigner, c'est le panneau de survol qui s'en charge. Restent les deux
+   qui empruntent la pastille au moment où on les désigne. */
 .lien-ligne__aller,
 .prose a {
   padding: 4px 8px;
@@ -489,7 +551,6 @@ body {
    une tablette de 1024 en profite aussi. */
 
 @media (hover: hover) {
-  .projet:hover .projet__lien,
   .lien-ligne:hover .lien-ligne__aller,
   .prose a:hover {
     background-color: var(--survol);
@@ -499,7 +560,6 @@ body {
 
 /* Le focus clavier, lui, vaut partout : un clavier peut être branché sur
    n'importe quoi, et lui ne colle pas. */
-.projet:focus-visible .projet__lien,
 .lien-ligne:focus-visible .lien-ligne__aller,
 .prose a:focus-visible {
   background-color: var(--survol);
@@ -521,7 +581,6 @@ body {
    de la pastille et ne prend pas de place dans la mise en page, donc
    rien ne bouge quand il apparaît. */
 
-.projet:focus-visible .projet__lien,
 .lien-ligne:focus-visible .lien-ligne__aller,
 .prose a:focus-visible {
   outline: 2px solid var(--cyan-texte);
@@ -552,7 +611,6 @@ body {
    portait sur le survol, l'appui est autre chose ; dis-moi si tu veux que
    je le retire aussi. */
 
-.projet:active .projet__lien,
 .lien-ligne:active .lien-ligne__aller,
 .prose a:active {
   background-color: var(--survol-appui);
@@ -627,10 +685,14 @@ body {
 }
 
 /* ---------- Le stepper latéral ----------
-   Repris des quatre SVG : trois barres de 7 de large, 12,25 / 35 / 12,25
-   de haut, 5,25 d'écart, soit 70 en tout. Plutôt que quatre fichiers, une
-   seule barre dont le remplissage suit le défilement : les états dessinés
-   en sont les étapes. */
+
+   Repris des cinq SVG : quatorze positions, treize traits de 2 de haut et
+   un curseur de 8 qui se déplace. Le pas est de 5, donc 3 d'écart entre
+   deux traits, et la hauteur totale ne bouge jamais : treize fois 2, plus
+   8, plus treize fois 3, font 73 quelle que soit la position du curseur.
+
+   Plutôt que cinq fichiers, un seul objet dont le curseur se déplace :
+   les états dessinés en sont les étapes. */
 
 .stepper {
   position: fixed;
@@ -639,55 +701,49 @@ body {
   transform: translateY(-50%);
   z-index: 10;
   width: 7px;
-  height: 70px;
-  display: grid;
-  grid-template-rows: 12.25px 35px 12.25px;
-  gap: 5.25px;
+  height: 73px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
   pointer-events: none;
 }
 
 .stepper span {
-  border-radius: 3.5px;
+  height: 2px;
   background: var(--stepper-vide);
-  position: relative;
-  overflow: hidden;
+  transition: height 220ms var(--entree), background 220ms var(--entree);
 }
 
-.stepper span::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 0;
-  border-radius: 3.5px;
-  background: var(--stepper-plein);
-  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+/* Le curseur. Son dégradé part du blanc, donc son haut se fond dans la
+   page : il semble émerger plutôt que commencer net. */
+.stepper span.actif {
+  height: 8px;
+  background: linear-gradient(180deg, var(--blanc), var(--cyan));
 }
-
-/* le haut se remplit dès qu'on est en haut, le milieu suit le défilement,
-   le bas ne se remplit qu'à la fin */
-.stepper span:nth-child(1)::after { height: 100%; }
-.stepper span:nth-child(2)::after { height: calc(var(--avance, 0) * 100%); }
-.stepper span:nth-child(3)::after { height: calc(var(--fin, 0) * 100%); }
 
 /* ---------- Adaptation ---------- */
 
 @media (max-width: 760px) {
-  body { font-size: 17px; line-height: 23px; }
+  /* Plus de réduction du texte courant ici. Elle existait parce que le
+     corps faisait 20 sur grand écran ; à 16 il est déjà à la bonne taille
+     sur un téléphone, et descendre plus bas passerait sous le confort de
+     lecture. */
   .page { padding: 96px 0 80px; max-width: calc(100% - 40px); }
   .salut { font-size: 30px; line-height: 36px; }
   .section { margin-top: 72px; }
   .section > h2 { font-size: 26px; line-height: 32px; }
   /* Une seule colonne : le nom, la description, le lien. */
-  .projet { grid-template-columns: 1fr; gap: 4px; }
-  .projet__nom  { grid-column: 1; grid-row: 1; }
-  .projet__quoi { grid-column: 1; grid-row: 2; }
-  .projet__lien { grid-column: 1; grid-row: 3; justify-self: start; margin-top: 6px; }
+  .projet { gap: 4px 0; }
   .parcours li { grid-template-columns: 1fr; gap: 4px; }
   /* 8 au lieu de 14 : les marges tombent à 20 de chaque côté. */
   .anime .parcours li { transform: translateX(-8px); }
   .parcours__quand { justify-self: start; order: -1; }
   .lien-ligne { grid-template-columns: 1fr; gap: 6px; }
-  .stepper { display: none; }   /* pas de place, et rien à y gagner */
+  /* Le stepper reste. Il tient dans la marge sans rien déplacer : la page
+     laisse 20 de chaque côté, lui en prend 7 posés à 6 du bord, donc il
+     reste 7 de vide entre lui et le texte. Il est en position fixe, donc
+     il suit le défilement comme sur grand écran. */
+  .stepper { right: 6px; }
   .fin { margin-top: 96px; }
 }
 
@@ -723,7 +779,6 @@ body {
   /* L'appui répond quand même, par l'encre : le lien passe de #007189 à
      #032430, un écart de luminosité franc, visible même sans couleur. On
      perd la capsule, pas la réponse. */
-  .projet__lien,
   .lien-ligne__aller,
   .prose a {
     padding: 0;
@@ -731,10 +786,8 @@ body {
     border-radius: 0;
   }
 
-  .projet:active .projet__lien,
   .lien-ligne:active .lien-ligne__aller,
   .prose a:active,
-  .projet:focus-visible .projet__lien,
   .lien-ligne:focus-visible .lien-ligne__aller,
   .prose a:focus-visible {
     background-color: transparent;

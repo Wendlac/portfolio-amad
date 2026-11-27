@@ -6,19 +6,19 @@
 var PROJETS = [
   { nom: "Application MyCoris Assur",
     quoi: "Refactoring du design de l’application d’assurance de Coris Assurances, développée et publiée",
-    lien: "Etude de cas",
+    lien: "Lire l’étude de cas",
     url: "/projets/mycoris-assur/" },
   { nom: "Plateforme Barka Energies",
     quoi: "Cinq applications pour les cartes carburant, du terminal de paiement au tableau de bord web",
-    lien: "Etude de cas",
+    lien: "Lire l’étude de cas",
     url: "/projets/barka-energies/" },
   { nom: "Application bancaire Coris Bank",
     quoi: "Concept d’une alternative pour les clients qui ne savent ni lire ni écrire",
-    lien: "Etude de cas",
+    lien: "Lire l’étude de cas",
     url: "/projets/coris-bank/" },
   { nom: "Kalaan",
     quoi: "Une application mobile qui permet de lire des documents et livres en format epub et pdf",
-    lien: "Etude de cas",
+    lien: "Lire l’étude de cas",
     /* Le Play Store est sur la page de l'étude de cas :
        play.google.com/store/apps/details?id=com.pelerain.kalaan
        La ligne mène donc à l'étude, comme sur la maquette, et le
@@ -26,23 +26,23 @@ var PROJETS = [
     url: "/projets/kalaan/" },
   { nom: "Identité et boutique Rakiiré",
     quoi: "Direction artistique, charte graphique et boutique en ligne de la marque de vêtements Rakiiré",
-    lien: "Etude de cas",
+    lien: "Lire l’étude de cas",
     url: "/projets/rakiire/" },
   { nom: "Site web Quotidien économique",
     quoi: "Site web du média d’information économique Quotidien économique",
-    lien: "Visiter le site",
+    lien: "Voir le projet",
     url: "https://quotidieneconomique.net/" },
   { nom: "Site web Faissel",
     quoi: "Site web d’une entreprise de vente et installation de materiel de réseaux informatiques",
-    lien: "Visiter le site",
+    lien: "Voir le projet",
     url: "https://www.faissel.com/" },
   { nom: "Site web Bil Aka Kora",
     quoi: "Projet fictif, site web de l’artiste musicien burkinabé Bil Aka Kora",
-    lien: "Visiter le site",
+    lien: "Voir le projet",
     url: "https://wendlac.github.io/bil-aka-kora/" },
   { nom: "Application web Dispoz",
     quoi: "Une application web qui permet de trouver la palette de couleurs d’un visuel",
-    lien: "Visiter le site",
+    lien: "Voir le projet",
     url: "https://wendlac.github.io/dispoz/" }
 ];
 
@@ -162,7 +162,11 @@ var LIENS = [
          le nom et la description empilés à gauche, le lien à droite. */
       '<h3 class="projet__nom">' + esc(p.nom) + "</h3>" +
       '<p class="projet__quoi">' + esc(p.quoi) + "</p>" +
-      '<span class="projet__lien">' + esc(p.lien) + FLECHE + "</span>",
+      /* La flèche ne s'affiche que sous le doigt, voir wall.css. Le
+         panneau, lui, ne sert qu'au survol. Les deux sont décoratifs :
+         le lien porte déjà son nom accessible en aria-label. */
+      '<span class="projet__fleche">' + FLECHE + "</span>" +
+      '<span class="projet__survol" aria-hidden="true">' + esc(p.lien) + "</span>",
       p.nom + ", " + p.lien) + "</li>";
   }).join("");
 
@@ -267,15 +271,15 @@ var LIENS = [
 
   /* ---------- La jauge ----------
 
-     Une jauge de défilement, et pas un sommaire : --avance remplit la
-     barre du milieu, --fin allume le point du bas à l'arrivée.
+     Une jauge de défilement, et pas un sommaire : le curseur se pose sur
+     le cran le plus proche de l'avancement, sur quatorze.
 
      L'aiguille POURSUIT la valeur au lieu de s'y coller. Ce n'est pas un
      effet : sur pavé tactile les événements de défilement arrivent par
      paquets irréguliers, et la barre sautillait. En poursuite elle reste
-     à environ 4 % derrière pendant un défilement courant, soit 1,4 px sur
-     les 35 de la barre — invisible — et elle rattrape en ~400 ms après un
-     saut d'ancre, ce qui se lit comme du poids.
+     à environ 4 % derrière pendant un défilement courant, soit un demi
+     cran, et elle rattrape en ~400 ms après un saut d'ancre, ce qui se
+     lit comme du poids. L'arrondi absorbe le reste.
 
      Sans .anime (pas de JS d'animation, ou le système demande moins de
      mouvement), la valeur est posée directement : pas de poursuite.
@@ -289,9 +293,19 @@ var LIENS = [
   var poursuite = document.documentElement.classList.contains("anime");
   var hauteur = 0, cible = 0, affiche = 0, tourne = false;
 
+  /* Le curseur se pose sur le cran le plus proche. La valeur reçue est
+     continue, l'affichage est discret : c'est l'arrondi qui fait
+     l'aimantation. On ne touche au DOM que lorsque le cran change, pas à
+     chaque image. */
+  var crans = stepper.children;
+  var dernier = -1;
+
   function pose(v) {
-    stepper.style.setProperty("--avance", v.toFixed(4));
-    stepper.style.setProperty("--fin", v > 0.98 ? "1" : "0");
+    var i = Math.round(v * (crans.length - 1));
+    if (i === dernier) return;
+    if (dernier >= 0) crans[dernier].classList.remove("actif");
+    crans[i].classList.add("actif");
+    dernier = i;
   }
 
   function suit() {
