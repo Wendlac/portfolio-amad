@@ -1,10 +1,10 @@
 /*
-  ÉTUDE DE CAS — ce que l'accueil n'a pas.
+  ÉTUDE DE CAS : ce que l'accueil n'a pas.
 
   Cette feuille vient APRÈS wall.css et n'en redéfinit rien : la colonne de
   684, la typo, les couleurs, la pastille au survol et son anneau au
   clavier viennent toutes de là. Il n'y a ici que ce qu'une lecture longue
-  réclame en plus — un chapitrage, des images, une fiche, un bouton.
+  réclame en plus, un chapitrage, des images, une fiche, un bouton.
 
   C'est aussi pour ça que la page ne charge plus rien de l'ancien système :
   six feuilles, sept scripts, GSAP et trois familles de polices servaient à
@@ -89,20 +89,11 @@
 
 .chapitre { margin-top: 96px; }
 
-.chapitre__tete {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  margin: 0 0 24px;
-}
-
-.chapitre__no {
-  font-size: 14px;
-  line-height: 18px;
-  color: var(--texte);
-  font-variant-numeric: tabular-nums;
-  flex: none;
-}
+/* Les chapitres étaient numérotés, 01, 02, 03. Ils ne le sont plus : un
+   titre se suffit, et la numérotation donnait au texte l'air d'avoir été
+   débité en parts plutôt qu'écrit. La règle vaut pour tout ce qui sera
+   ajouté ici. */
+.chapitre__tete { margin: 0 0 24px; }
 
 .chapitre__titre {
   margin: 0;

@@ -1,5 +1,5 @@
 /*
-  WALL — tout le contenu de la page tient dans ce fichier, en haut.
+  WALL : tout le contenu de la page tient dans ce fichier, en haut.
   Le balisage ne bouge pas quand le contenu change.
 */
 
@@ -54,7 +54,7 @@ var PROJETS = [
 
   L'ordre est le tien : du plus ancien au plus récent, pour que ça se lise
   comme une progression. Ta page le justifiait aussi par le remplissage du
-  rail, qui n'existe pas ici — si tu préfères le plus récent en premier,
+  rail, qui n'existe pas ici, si tu préfères le plus récent en premier,
   c'est reverse() et rien d'autre.
 
   Les trois postes de 2020 se chevauchent (conseil et formation menés en
@@ -64,15 +64,15 @@ var PROJETS = [
   la date à tort de décembre 2024.
 */
 var PARCOURS = [
-  { quand: "2018 – 2019",         poste: "Product Manager",
+  { quand: "2018-2019",         poste: "Product Manager",
     ou: "Zeta Technologies" },
-  { quand: "2019 – 2020",         poste: "Principal Product Manager",
+  { quand: "2019-2020",         poste: "Principal Product Manager",
     ou: "BAFA Tech" },
-  { quand: "2020 – aujourd’hui",  poste: "Consultant Product Designer",
+  { quand: "2020-aujourd’hui",  poste: "Consultant Product Designer",
     ou: "Glomira" },
-  { quand: "2020 – 2021",         poste: "Chief Operating Officer",
+  { quand: "2020-2021",         poste: "Chief Operating Officer",
     ou: "Kumakan Studio" },
-  { quand: "2020 – 2023",         poste: "Formateur Product / UI-UX Design",
+  { quand: "2020-2023",         poste: "Formateur Product / UI-UX Design",
     ou: "Incubateur Université Joseph Ki-Zerbo, Simplon.co, Orange Digital Center" },
   { quand: "2025",                poste: "UI / Product Designer",
     ou: "EXCELIS S.A. (ex-M2i, groupe Coris)" }
@@ -136,7 +136,7 @@ var LIENS = [
   /*
     La flèche bouge au survol : celle en place sort par le haut-droit, le
     long de son propre axe, et une seconde arrive du bas-gauche. D'où deux
-    copies — une seule ne pourrait pas à la fois partir et revenir — dans
+    copies, une seule ne pourrait pas à la fois partir et revenir, dans
     une boîte qui rogne ce qui dépasse. Voir .fleche dans wall.css.
   */
   var FLECHE = '<span class="fleche" aria-hidden="true">' + I.fleche + I.fleche + "</span>";
@@ -176,7 +176,7 @@ var LIENS = [
     Les entrées n'arrivent pas à intervalle fixe : l'écart entre deux est
     proportionnel au nombre d'années qui les sépare. 70 ms de base, plus
     50 ms par année. Les trois postes de 2020 arrivent donc presque
-    ensemble — ce qui est vrai, tu les menais en parallèle — et il y a un
+    ensemble, ce qui est vrai, tu les menais en parallèle, et il y a un
     vrai silence avant 2025. La liste seule ne dit pas ça ; le rythme si.
 
     Calculé ici et non écrit en dur : si tu changes une année, la cadence
@@ -221,7 +221,7 @@ var LIENS = [
      cas rien de tout ceci ne tourne et la page est simplement là.
 
      Chaque élément n'est observé qu'une fois. Revenir en haut ne rejoue
-     pas l'animation — un contenu déjà lu qui réapparaît, c'est un défaut,
+     pas l'animation, un contenu déjà lu qui réapparaît, c'est un défaut,
      pas un effet. */
 
   if (document.documentElement.classList.contains("anime")) {
@@ -249,7 +249,7 @@ var LIENS = [
 
        On enlève « ouvre » au lieu d'ajouter « vu » : « vu » laisse courir
        la transition, donc le bloc est encore 14px trop bas au moment du
-       calcul, et le titre se posait à 66 du haut au lieu de 80 — l'écart
+       calcul, et le titre se posait à 66 du haut au lieu de 80, l'écart
        exact de la translation. Sans « ouvre » il n'y a plus de
        translation du tout, et la mesure tombe juste. */
     function devoile(id) {
