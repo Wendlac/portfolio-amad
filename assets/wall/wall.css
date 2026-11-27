@@ -1,5 +1,5 @@
 /*
-  WALL — page unique, colonne centrée.
+  WALL : page unique, colonne centrée.
 
   VERSION DES ADRESSES. Les pages appellent cette feuille avec ?v=<date>.
   GitHub Pages sert les assets en max-age=600, donc sans ce numéro une
@@ -16,9 +16,9 @@
   en 1440 et ce titre est à 40px. Tout le reste est converti avec ce
   facteur.
 
-    colonne        x 373..1057 → 684 de large, centrée
+    colonne        x 373..1057, soit 684 de large, centrée
     avatar         ~48
-    « Hello… »     40px
+    salutation     40px
     chapeau        20px / 24px d'interligne
     titre section  ~36px
     ligne projet   fond #EEEEEE, 12,5 d'écart entre deux, padding 16
@@ -47,7 +47,7 @@
 
   --blanc:   #FFFFFF;
   --encre:   #021C21;   /* titres */
-  --texte:   #5D696C;   /* paragraphes — voir le relevé de contraste plus bas */
+  --texte:   #5D696C;   /* paragraphes, voir le relevé de contraste plus bas */
   /* La ligne de projet, d'après card projet.svg : 685 x 79, rayon 8,
      fond en dégradé horizontal et filet d'1px lui aussi en dégradé.
      C'était un aplat #EEEEEE chez moi, donc plat au sens propre. */
@@ -318,7 +318,7 @@ body {
 /* ---------- L'arrivée du parcours ----------
 
    La section arrive comme les autres, en fondu. Les entrées, elles,
-   glissent horizontalement — un geste DIFFÉRENT, sinon ce serait la même
+   glissent horizontalement, un geste DIFFÉRENT, sinon ce serait la même
    phrase dite deux fois, à deux échelles.
 
    Et elles ne se suivent pas à intervalle fixe : leur retard est
@@ -342,7 +342,7 @@ body {
 
    Même tenue que les livres : pas de cadre, pas de filet, rien que le
    rythme vertical. Les années sont calées à droite sur une colonne large
-   comme la plus longue d'entre elles (« 2020 – aujourd'hui »), donc leurs
+   comme la plus longue d'entre elles (« 2020-aujourd'hui »), donc leurs
    bords droits s'alignent tous sans qu'aucune largeur soit écrite en dur. */
 
 .parcours { margin: 0; padding: 0; list-style: none; }
@@ -547,7 +547,7 @@ body {
 
    hover:hover décrit un pointeur capable de survoler. Sous cette requête,
    la règle n'existe tout simplement pas sur un téléphone : rien à défaire,
-   rien à nettoyer, rien qui colle. Et c'est indépendant de la largeur —
+   rien à nettoyer, rien qui colle. Et c'est indépendant de la largeur,
    une tablette de 1024 en profite aussi. */
 
 @media (hover: hover) {
@@ -570,7 +570,7 @@ body {
 
    Le fond #DFF7FF ne se détache de ses fonds que par la teinte : 1,11:1
    contre le blanc, 1,12:1 contre le gris des lignes. À la souris ça
-   suffit — on sait déjà où on pointe, et l'encre qui passe de #007189 à
+   suffit, on sait déjà où on pointe, et l'encre qui passe de #007189 à
    #032430 est un vrai écart de luminosité, visible même sans couleur.
    Au clavier non : rien ne dit où on est, et une pastille à 1,1:1 ne
    peut pas être le seul repère.
@@ -607,7 +607,7 @@ body {
 
 /* L'APPUI, lui, existe partout, et il part de la ligne entière : toucher
    le titre d'un projet allume sa pastille. C'est ce qui apprend que la
-   carte est le bouton, sans que la carte elle-même ne bouge — ta règle
+   carte est le bouton, sans que la carte elle-même ne bouge. Ta règle
    portait sur le survol, l'appui est autre chose ; dis-moi si tu veux que
    je le retire aussi. */
 
@@ -619,8 +619,8 @@ body {
 
 /* ---------- La flèche ----------
 
-   Au survol elle part le long de son propre axe — vers le haut-droit,
-   là où elle pointe — et une seconde arrive du bas-gauche. D'où deux
+   Au survol elle part le long de son propre axe, vers le haut-droit,
+   là où elle pointe, et une seconde arrive du bas-gauche. D'où deux
    copies dans le balisage : une seule ne peut pas à la fois partir et
    revenir.
 
