@@ -728,17 +728,7 @@ body {
      corps faisait 20 sur grand écran ; à 16 il est déjà à la bonne taille
      sur un téléphone, et descendre plus bas passerait sous le confort de
      lecture. */
-  /* La colonne n'est plus centrée ici, elle est décalée : le stepper vit
-     à droite et il lui faut sa gouttière. 20 à gauche comme avant, 36 à
-     droite, dont 7 pour lui et 19 d'air entre lui et le texte. Un écart
-     de 16 entre les deux marges ne se voit pas sur un téléphone, alors
-     qu'un stepper collé au texte, si. */
-  .page {
-    padding: 96px 0 80px;
-    width: auto;
-    max-width: none;
-    margin-inline: 20px 36px;
-  }
+  .page { padding: 96px 0 80px; max-width: calc(100% - 40px); }
   .salut { font-size: 30px; line-height: 36px; }
   .section { margin-top: 72px; }
   .section > h2 { font-size: 26px; line-height: 32px; }
@@ -749,11 +739,12 @@ body {
   .anime .parcours li { transform: translateX(-8px); }
   .parcours__quand { justify-self: start; order: -1; }
   .lien-ligne { grid-template-columns: 1fr; gap: 6px; }
-  /* Il se pose à 10 du bord plutôt que 6 : sur un téléphone, le tout
-     dernier liseré de l'écran est une zone de gestes, et rien d'utile ne
-     doit s'y trouver. Position fixe, donc il suit le défilement comme
-     sur grand écran. */
-  .stepper { right: 10px; }
+  /* Pas de stepper sous le doigt. Il a été essayé, calé dans sa propre
+     gouttière, et il ne tenait pas : sur une colonne de 320 un repère
+     fixe collé au bord se lit comme un défaut d'affichage plutôt que
+     comme une position. La barre de défilement du téléphone dit déjà où
+     l'on en est. */
+  .stepper { display: none; }
   .fin { margin-top: 96px; }
 }
 
